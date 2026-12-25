@@ -101,7 +101,27 @@ font size/spacing to fill space; tighten to avoid spilling to a second page.
 colons, or semicolons. Keep each HTML `<li>`/element on a single line so wrapping and
 layout stay predictable.
 
+**Profile in the present tense.** State current facts and roles ("Tech lead,
+Scrum Master, and owner of …"), not a timeline ("since 2024", "trusted within a year",
+"recently"). Imply things like fast growth through the facts and the Experience dates
+rather than claiming them. Don't list a role in a Skills row if a bullet already says it.
+
+**Nothing internal.** Leave out employer-internal codenames, ticket/bug IDs, and
+customer names; describe them generically ("a next-generation chip", "customer
+escalations").
+
+**Trim wording, not signals.** When a page spills, shorten phrasing, drop repeated
+Skills entries, or cut parenthetical detail before removing a bullet that shows
+leadership or initiative. Give long past roles enough lines that they don't read as
+short stints next to the current job.
+
+**Accessibility of decorative text.** Faint decorative characters (e.g. `|` separators
+between contact items colored with `--border`) fail pa11y's contrast check. Draw them
+with CSS (`.sep::before { content: "|"; }`) on an empty `aria-hidden="true"` span.
+
 **Verify the real PDF, not the HTML.** Chrome embeds web fonts into the PDF as unnamed
 Type3 glyphs, so a font name-scan shows only fallbacks and HTML screenshots can
 misrepresent the output. Render the actual `resume.pdf` to an image (`pymupdf`
-`page.get_pixmap()`) to confirm fonts, colors, and layout are what shipped.
+`page.get_pixmap()`) to confirm fonts, colors, and layout are what shipped. After each
+build, also confirm the new text is in the PDF (`page.get_text()`): a multi-target
+`make` run once left a stale PDF behind, so build and check each output on its own.
